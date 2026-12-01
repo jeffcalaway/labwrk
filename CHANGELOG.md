@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.1.21 — 2026-12-01
+
+- Refreshed the app icon with a cleaner faceted flask in Finder, Applications, notifications, Settings, and About.
+- Sized the pipeline panel before opening it, so it no longer opens partly cut off when the menu bar icon sits near the right edge.
+
+## 1.1.20 — 2026-10-28
+
+- Installed automatically downloaded updates right away and reopened Labwrk on the new version, instead of waiting until you quit. Updates already downloaded by 1.1.20 itself still need one quit and relaunch.
+
 ## 1.1.19 — 2026-10-19
 
 - Kept the pipeline panel fully on screen: when the menu bar icon is far to the right, the panel now shifts left instead of opening partly cut off.
