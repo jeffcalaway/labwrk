@@ -10,7 +10,7 @@ The name combines GitLab with the idea of laboratory work: a small instrument fo
 
 **[Download Labwrk](https://github.com/jeffcalaway/labwrk/releases/latest/download/Labwrk.dmg)** · **[Release notes](https://github.com/jeffcalaway/labwrk/releases/latest)** · **[Report an issue](https://github.com/jeffcalaway/labwrk/issues)**
 
-Current release: **[Labwrk 1.1.21](https://github.com/jeffcalaway/labwrk/releases/tag/v1.1.21)**, for Apple silicon and macOS 14 or later.
+Current release: **[Labwrk 1.2.0](https://github.com/jeffcalaway/labwrk/releases/tag/v1.2.0)**, for Apple silicon and macOS 14 or later.
 
 > [!IMPORTANT]
 > **First launch on macOS:** Labwrk is signed with its own certificate but has not been Apple-notarized. If macOS displays **“Labwrk Not Opened”**, follow [the first-launch steps](#first-launch-labwrk-not-opened).
@@ -20,6 +20,7 @@ Current release: **[Labwrk 1.1.21](https://github.com/jeffcalaway/labwrk/release
 - [Install](#install)
 - [Set up Labwrk](#set-up-labwrk)
 - [Use the pipeline panel](#use-the-pipeline-panel)
+- [Add the Pipelines widget](#add-the-pipelines-widget)
 - [Keep Labwrk updated](#keep-labwrk-updated)
 - [Features](#features)
 - [How progress works](#how-progress-works)
@@ -168,13 +169,14 @@ Choose **All projects except selected groups** and check a group you don’t wan
 
 ### 3. Set timing, notifications, and startup
 
-In **Settings → Preferences**, choose your refresh interval, indicator time window, whether to open at login, and which notifications to receive. Allow notifications when macOS asks. If they’re blocked, use **Open Notification Settings…** when it appears.
+In **Settings → Preferences**, choose your refresh interval, indicator and widget time windows, whether to open at login, and which notifications to receive. Allow notifications when macOS asks. If they’re blocked, use **Open Notification Settings…** when it appears.
 
 - **Refresh interval:** 30 seconds by default.
 - **Indicator window:** the menu bar dots show the **three newest pipelines created within this window** (one hour by default).
+- **Widget window:** the Pipelines widget shows pipelines that **ran within this window** (one hour by default), plus any still running.
 - **Running count:** covers all running top-level pipelines in your scope, even outside the indicator window. An empty dot doesn’t necessarily mean nothing is running.
 
-![Preferences showing startup, refresh interval, indicator window, updates, and notification controls](images/preferences.png)
+![Preferences showing startup, refresh interval, indicator and widget windows, updates, and notification controls](images/preferences.png)
 
 ## Use the pipeline panel
 
@@ -212,6 +214,16 @@ Unavailable actions are disabled. Successful reruns refresh the panel.
 
 If a scope looks empty, check the connected account and your mode in **Settings → Projects**, then click **Apply**.
 
+## Add the Pipelines widget
+
+The **Pipelines** widget shows your latest pipelines on the desktop or in Notification Center. The medium size lists up to three and the large size up to seven.
+
+1. Open Labwrk once so macOS finds the widget.
+2. Right-click the desktop and choose **Edit Widgets…**.
+3. Search for **Labwrk**, then drag the size you want into place.
+
+Click a pipeline to open it in GitLab, or use the button in the corner to fetch the latest. Labwrk needs to be running for the widget to update. To change how far back it looks, use **Settings → Preferences → Widget time window**.
+
 ## Keep Labwrk updated
 
 Choose **Check for Updates…** from the indicator’s right-click menu or **Settings → About**. To update automatically, enable **Automatically update** in Preferences.
@@ -222,6 +234,7 @@ Versions without a built-in updater need one manual installation of a newer vers
 
 - **Menu bar indicator:** three compact status dots for the newest pipelines in a configurable window, plus a running-pipeline count. Running pipelines use blue outlines, unused slots are empty outlines, and the count hides when nothing is running.
 - **Pipeline panel:** GitLab-style rows with status, links, stages, individual jobs, and downstream pipelines.
+- **Pipelines widget:** recent pipelines and their stages on the desktop or in Notification Center, with a refresh button.
 - **Reruns:** retry failed pipelines or the last job from a row’s right-click menu.
 - **Sign-in options:** GitLab.com browser sign-in, self-managed GitLab, and personal access tokens.
 - **Project scope:** five persistent modes with searchable project/group selection, nested groups, and include or exclude rules.
@@ -240,6 +253,7 @@ Versions without a built-in updater need one manual installation of a newer vers
 
 - GitLab credentials are stored in macOS Keychain.
 - Labwrk reads project and pipeline data, and changes something in GitLab only when you choose a rerun action.
+- The widget reads a file Labwrk keeps on your Mac with the pipelines it shows. It has no access to your credentials or the network.
 - Update checks contact the public update feed and GitHub release downloads. They never send GitLab credentials.
 
 ## Troubleshooting

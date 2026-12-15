@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.0 — 2026-12-15
+
+- Added a **Pipelines** widget for the desktop and Notification Center, in medium and large sizes, showing recent pipelines with their stages and ages. Click a pipeline to open it in GitLab.
+- Added a refresh button to the widget that fetches the latest pipelines and confirms when it’s done.
+- Added a **Widget time window** preference for how far back the widget looks, from 15 minutes to 24 hours (1 hour by default). Running pipelines always show.
+
 ## 1.1.21 — 2026-12-01
 
 - Refreshed the app icon with a cleaner faceted flask in Finder, Applications, notifications, Settings, and About.
