@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.1 — 2026-12-15
+
+- Added a syncing view to the Pipelines widget, shown as soon as Labwrk opens until your pipelines are ready, instead of asking you to open Labwrk until the first sync finished.
+- Fixed the widget getting stuck on gray placeholder shapes after Labwrk updates.
+
 ## 1.2.0 — 2026-12-15
 
 - Added a **Pipelines** widget for the desktop and Notification Center, in medium and large sizes, showing recent pipelines with their stages and ages. Click a pipeline to open it in GitLab.
