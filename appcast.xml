@@ -6,6 +6,27 @@
         <description>Official signed Labwrk update archives.</description>
         <language>en</language>
         <item>
+            <title>1.2.0</title>
+            <pubDate>Tue, 15 Dec 2026 17:19:28 -0600</pubDate>
+            <link>https://github.com/jeffcalaway/labwrk</link>
+            <sparkle:version>24</sparkle:version>
+            <sparkle:shortVersionString>1.2.0</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <description sparkle:format="markdown"><![CDATA[Labwrk 1.2.0 adds a Pipelines widget for your desktop and Notification Center.
+
+- **Pipelines widget:** see your latest pipelines, their stages, and how long ago they ran, in medium and large sizes. It's full color in Notification Center and blends into the glass on your desktop. Click a pipeline to open it in GitLab.
+- **Refresh from the widget:** the button in the corner fetches the latest pipelines and confirms when it's done.
+- **Choose how far back it looks:** set **Widget time window** in Settings → Preferences, from 15 minutes to 24 hours. It starts at 1 hour, and running pipelines always show.
+- Leaves the pipeline panel, menu bar indicator, project scope, notifications, and saved settings unchanged.
+
+To add it, open Labwrk once, then right-click your desktop, choose **Edit Widgets…**, and search for **Labwrk**. Labwrk needs to be running for the widget to update.
+
+Requires macOS 14 or later on Apple silicon. This release is signed with Labwrk's own certificate and has not been Apple Developer ID signed or notarized, so macOS asks you to approve the first launch of a newly downloaded copy (System Settings → Privacy & Security → Open Anyway). Update archives are independently Ed25519-signed and verified by Sparkle.
+]]></description>
+            <enclosure url="https://github.com/jeffcalaway/labwrk/releases/download/v1.2.0/Labwrk-1.2.0-macOS-arm64.zip" length="4996564" type="application/octet-stream" sparkle:edSignature="Q28vOM06VE2naqZRPZNk3DtTRVRbyAdUd9M8TDe+Hbbzz/ngA3PeDGpFUeEvuV4Gg/O1Xa6PduaHVw5zWB5bBw=="/>
+        </item>
+        <item>
             <title>1.1.21</title>
             <pubDate>Tue, 01 Dec 2026 15:14:46 -0600</pubDate>
             <link>https://github.com/jeffcalaway/labwrk</link>
@@ -13,14 +34,14 @@
             <sparkle:shortVersionString>1.1.21</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
             <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <description sparkle:format="markdown"><![CDATA[Labwrk 1.1.21 refreshes the app icon and keeps the pipeline panel on screen more reliably.
+            <description sparkle:format="markdown">Labwrk 1.1.21 refreshes the app icon and keeps the pipeline panel on screen more reliably.
 
 - **Refreshed app icon:** a cleaner faceted-flask icon in Finder, Applications, notifications, Settings, and About.
 - **Panel stays on screen:** when the menu bar icon sits near the right edge, the panel could still open partly cut off. It now sizes itself before opening, so the whole panel stays visible.
 - Leaves GitLab monitoring, project scope, notifications, and saved settings unchanged.
 
-Requires macOS 14 or later on Apple silicon. This release is signed with Labwrk's own certificate and has not been Apple Developer ID signed or notarized, so macOS asks you to approve the first launch of a newly downloaded copy (System Settings → Privacy & Security → Open Anyway). Update archives are independently Ed25519-signed and verified by Sparkle.
-]]></description>
+Requires macOS 14 or later on Apple silicon. This release is signed with Labwrk's own certificate and has not been Apple Developer ID signed or notarized, so macOS asks you to approve the first launch of a newly downloaded copy (System Settings → Privacy &amp; Security → Open Anyway). Update archives are independently Ed25519-signed and verified by Sparkle.
+</description>
             <enclosure url="https://github.com/jeffcalaway/labwrk/releases/download/v1.1.21/Labwrk-1.1.21-macOS-arm64.zip" length="4551025" type="application/octet-stream" sparkle:edSignature="EpYeh39JCYqW8TegYlT07MDudGjm0846TqxETBPiSxLCPOvLlPQTCKFQwk+vg7a7zH9Gkcei1/UegjXXYkjuCw=="/>
         </item>
         <item>
@@ -40,23 +61,6 @@ Requires macOS 14 or later on Apple silicon. This release is signed with Labwrk'
 Requires macOS 14 or later on Apple silicon. This release is signed with Labwrk's own certificate and has not been Apple Developer ID signed or notarized, so macOS asks you to approve the first launch of a newly downloaded copy (System Settings → Privacy &amp; Security → Open Anyway). Update archives are independently Ed25519-signed and verified by Sparkle.
 </description>
             <enclosure url="https://github.com/jeffcalaway/labwrk/releases/download/v1.1.20/Labwrk-1.1.20-macOS-arm64.zip" length="5784694" type="application/octet-stream" sparkle:edSignature="nzlizAqZT7M0Vr5/GFkFaJCSj0lieMqxf1B67VxwYwZQp3KDnE79zMhbRhRXd7v0fL0FtmNh2WfUthNn95h4BQ=="/>
-        </item>
-        <item>
-            <title>1.1.19</title>
-            <pubDate>Mon, 19 Oct 2026 08:32:24 -0500</pubDate>
-            <link>https://github.com/jeffcalaway/labwrk</link>
-            <sparkle:version>21</sparkle:version>
-            <sparkle:shortVersionString>1.1.19</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <description sparkle:format="markdown">Labwrk 1.1.19 keeps the pipeline panel fully on screen when its menu bar icon sits near the right edge.
-
-- **Panel always fully visible:** when the menu bar icon is far to the right, the panel used to open partly off the screen and get cut off. It now shifts left, or right, so the whole panel stays visible.
-- Leaves GitLab monitoring, project scope, notifications, and saved settings unchanged.
-
-Requires macOS 14 or later on Apple silicon. This release is signed with Labwrk's own certificate and has not been Apple Developer ID signed or notarized, so macOS asks you to approve the first launch of a newly downloaded copy (System Settings → Privacy &amp; Security → Open Anyway). Update archives are independently Ed25519-signed and verified by Sparkle.
-</description>
-            <enclosure url="https://github.com/jeffcalaway/labwrk/releases/download/v1.1.19/Labwrk-1.1.19-macOS-arm64.zip" length="5782302" type="application/octet-stream" sparkle:edSignature="2JsA3hpd9DnIcmjE/g0E/1fdrn9rLM51OCYsn0FS86HdgBV70hbZ5E9pXS7PK615YoKy4762RmI122LbosGdCw=="/>
         </item>
     </channel>
 </rss>
