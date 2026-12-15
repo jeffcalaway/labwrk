@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.2 — 2026-12-15
+
+- Sped up the Pipelines widget’s syncing icon, which now makes a full turn every 3 seconds instead of every 8.
+
 ## 1.2.1 — 2026-12-15
 
 - Added a syncing view to the Pipelines widget, shown as soon as Labwrk opens until your pipelines are ready, instead of asking you to open Labwrk until the first sync finished.
