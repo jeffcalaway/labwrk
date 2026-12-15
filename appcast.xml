@@ -6,6 +6,23 @@
         <description>Official signed Labwrk update archives.</description>
         <language>en</language>
         <item>
+            <title>1.2.2</title>
+            <pubDate>Tue, 15 Dec 2026 17:50:48 -0600</pubDate>
+            <link>https://github.com/jeffcalaway/labwrk</link>
+            <sparkle:version>26</sparkle:version>
+            <sparkle:shortVersionString>1.2.2</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <description sparkle:format="markdown"><![CDATA[Labwrk 1.2.2 speeds up the Pipelines widget's syncing icon.
+
+- **Syncing icon:** it now makes a full turn every 3 seconds instead of every 8, so it's clear that Labwrk is working.
+- Leaves everything else unchanged.
+
+Requires macOS 14 or later on Apple silicon. This release is signed with Labwrk's own certificate and has not been Apple Developer ID signed or notarized, so macOS asks you to approve the first launch of a newly downloaded copy (System Settings → Privacy & Security → Open Anyway). Update archives are independently Ed25519-signed and verified by Sparkle.
+]]></description>
+            <enclosure url="https://github.com/jeffcalaway/labwrk/releases/download/v1.2.2/Labwrk-1.2.2-macOS-arm64.zip" length="5007848" type="application/octet-stream" sparkle:edSignature="c5RSz/q1vBHoD4RC6M9JRDDAuV4z19Ij1BEqoSE3c0N31yqeQDcz0PjvZJRBr7IoOG6OF/WOishirnLTbl6bCw=="/>
+        </item>
+        <item>
             <title>1.2.1</title>
             <pubDate>Tue, 15 Dec 2026 17:45:14 -0600</pubDate>
             <link>https://github.com/jeffcalaway/labwrk</link>
@@ -13,14 +30,14 @@
             <sparkle:shortVersionString>1.2.1</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
             <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <description sparkle:format="markdown"><![CDATA[Labwrk 1.2.1 makes the Pipelines widget respond as soon as Labwrk opens.
+            <description sparkle:format="markdown">Labwrk 1.2.1 makes the Pipelines widget respond as soon as Labwrk opens.
 
 - **Syncing view:** the widget now shows "Syncing pipelines" about a second after Labwrk opens, until your pipelines are ready. Before, it kept asking you to open Labwrk until the first sync finished.
 - **Widgets keep working after updates:** fixes the widget getting stuck on gray placeholder shapes after Labwrk updates.
 - Leaves the pipeline panel, menu bar indicator, project scope, notifications, and saved settings unchanged.
 
-Requires macOS 14 or later on Apple silicon. This release is signed with Labwrk's own certificate and has not been Apple Developer ID signed or notarized, so macOS asks you to approve the first launch of a newly downloaded copy (System Settings → Privacy & Security → Open Anyway). Update archives are independently Ed25519-signed and verified by Sparkle.
-]]></description>
+Requires macOS 14 or later on Apple silicon. This release is signed with Labwrk's own certificate and has not been Apple Developer ID signed or notarized, so macOS asks you to approve the first launch of a newly downloaded copy (System Settings → Privacy &amp; Security → Open Anyway). Update archives are independently Ed25519-signed and verified by Sparkle.
+</description>
             <enclosure url="https://github.com/jeffcalaway/labwrk/releases/download/v1.2.1/Labwrk-1.2.1-macOS-arm64.zip" length="5007871" type="application/octet-stream" sparkle:edSignature="Xx+fumfGOCwzmluE+5hAOOzag6sMi3SOgePmxVRI7jiQPvK0m96peMJM3wbX763gWDxZ5B2zsSGVi/IrRWubBA=="/>
         </item>
         <item>
@@ -43,24 +60,6 @@ To add it, open Labwrk once, then right-click your desktop, choose **Edit Widget
 Requires macOS 14 or later on Apple silicon. This release is signed with Labwrk's own certificate and has not been Apple Developer ID signed or notarized, so macOS asks you to approve the first launch of a newly downloaded copy (System Settings → Privacy &amp; Security → Open Anyway). Update archives are independently Ed25519-signed and verified by Sparkle.
 </description>
             <enclosure url="https://github.com/jeffcalaway/labwrk/releases/download/v1.2.0/Labwrk-1.2.0-macOS-arm64.zip" length="4996564" type="application/octet-stream" sparkle:edSignature="Q28vOM06VE2naqZRPZNk3DtTRVRbyAdUd9M8TDe+Hbbzz/ngA3PeDGpFUeEvuV4Gg/O1Xa6PduaHVw5zWB5bBw=="/>
-        </item>
-        <item>
-            <title>1.1.21</title>
-            <pubDate>Tue, 01 Dec 2026 15:14:46 -0600</pubDate>
-            <link>https://github.com/jeffcalaway/labwrk</link>
-            <sparkle:version>23</sparkle:version>
-            <sparkle:shortVersionString>1.1.21</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <description sparkle:format="markdown">Labwrk 1.1.21 refreshes the app icon and keeps the pipeline panel on screen more reliably.
-
-- **Refreshed app icon:** a cleaner faceted-flask icon in Finder, Applications, notifications, Settings, and About.
-- **Panel stays on screen:** when the menu bar icon sits near the right edge, the panel could still open partly cut off. It now sizes itself before opening, so the whole panel stays visible.
-- Leaves GitLab monitoring, project scope, notifications, and saved settings unchanged.
-
-Requires macOS 14 or later on Apple silicon. This release is signed with Labwrk's own certificate and has not been Apple Developer ID signed or notarized, so macOS asks you to approve the first launch of a newly downloaded copy (System Settings → Privacy &amp; Security → Open Anyway). Update archives are independently Ed25519-signed and verified by Sparkle.
-</description>
-            <enclosure url="https://github.com/jeffcalaway/labwrk/releases/download/v1.1.21/Labwrk-1.1.21-macOS-arm64.zip" length="4551025" type="application/octet-stream" sparkle:edSignature="EpYeh39JCYqW8TegYlT07MDudGjm0846TqxETBPiSxLCPOvLlPQTCKFQwk+vg7a7zH9Gkcei1/UegjXXYkjuCw=="/>
         </item>
     </channel>
 </rss>
