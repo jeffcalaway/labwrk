@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.3.0 — 2026-12-28
+
+- Grouped the panel into **Running** and **Recent**, and kept older pipelines listed while they’re still running.
+- Named the current stage and job on running pipelines, with how long that job has run.
+- Added an estimate of the **time left** on running pipelines, based on the project’s recent similar runs.
+- Added failure details: click a failed stage to see GitLab’s reason and the end of the job’s log, and **Retry** that job.
+- Named the failed job in failure notifications, with a **View log** button that opens the panel at it.
+- Added an **All / Mine** switch for seeing only the pipelines you started.
+- Added **Run…** for manual jobs and **Cancel Pipeline…** in the right-click menu. Both ask you to confirm.
+- Added GitLab-style tooltips, a commit card, the avatar of whoever started each pipeline, a **latest** label, and a cog for manual jobs. Pipelines with many stages wrap onto more lines.
+- Showed running pipelines first in the widget, with their current stage and time left.
+- Added a Dock icon while Labwrk runs, with **Quit** in its right-click menu. Turn it off in **Settings → Preferences**.
+- Kept the menu bar icon with other apps’ icons instead of beside Wi-Fi.
+- Moved notification choices to their own **Notifications** tab in Settings.
+- Improved VoiceOver labels in the panel and widget.
+
 ## 1.2.2 — 2026-12-15
 
 - Sped up the Pipelines widget’s syncing icon, which now makes a full turn every 3 seconds instead of every 8.

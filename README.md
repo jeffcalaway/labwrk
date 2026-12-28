@@ -4,13 +4,13 @@
 
 # Labwrk
 
-A native macOS menu bar app for monitoring GitLab CI/CD pipelines. Follow builds across your projects, inspect jobs, rerun failures, and get notified when pipelines start or finish.
+A native macOS menu bar app for monitoring GitLab CI/CD pipelines. See where each running pipeline is, how long it has left, and why a build failed. Rerun, start, or cancel work, and get notified when pipelines start or finish.
 
 The name combines GitLab with the idea of laboratory work: a small instrument for observing your pipeline activity.
 
 **[Download Labwrk](https://github.com/jeffcalaway/labwrk/releases/latest/download/Labwrk.dmg)** · **[Release notes](https://github.com/jeffcalaway/labwrk/releases/latest)** · **[Report an issue](https://github.com/jeffcalaway/labwrk/issues)**
 
-Current release: **[Labwrk 1.2.2](https://github.com/jeffcalaway/labwrk/releases/tag/v1.2.2)**, for Apple silicon and macOS 14 or later.
+Current release: **[Labwrk 1.3.0](https://github.com/jeffcalaway/labwrk/releases/tag/v1.3.0)**, for Apple silicon and macOS 14 or later.
 
 > [!IMPORTANT]
 > **First launch on macOS:** Labwrk is signed with its own certificate but has not been Apple-notarized. If macOS displays **“Labwrk Not Opened”**, follow [the first-launch steps](#first-launch-labwrk-not-opened).
@@ -24,6 +24,7 @@ Current release: **[Labwrk 1.2.2](https://github.com/jeffcalaway/labwrk/releases
 - [Keep Labwrk updated](#keep-labwrk-updated)
 - [Features](#features)
 - [How progress works](#how-progress-works)
+- [How time left works](#how-time-left-works)
 - [Privacy](#privacy)
 - [Troubleshooting](#troubleshooting)
 - [Support and license](#support-and-license)
@@ -36,7 +37,7 @@ Current release: **[Labwrk 1.2.2](https://github.com/jeffcalaway/labwrk/releases
 
 ![The Labwrk installer window: drag the Labwrk icon onto the Applications folder](images/installer.png)
 
-Labwrk lives in the **menu bar** and has no Dock icon. Already using Labwrk? Choose **Check for Updates…** instead; you don't need the installer. A ZIP of each release is also attached to [the Releases page](https://github.com/jeffcalaway/labwrk/releases/latest).
+Labwrk lives in the **menu bar**, with a Dock icon you can [turn off](#3-set-timing-notifications-and-startup). Already using Labwrk? Choose **Check for Updates…** instead; you don't need the installer. A ZIP of each release is also attached to [the Releases page](https://github.com/jeffcalaway/labwrk/releases/latest).
 
 ### First launch: “Labwrk Not Opened”
 
@@ -82,7 +83,7 @@ Credentials are stored in macOS Keychain. Never include a token in a screenshot 
 
 ### 2. Choose which projects to monitor
 
-Open **Settings → Projects**. Your scope applies to **the pipeline panel, menu bar indicator, running count, and notifications**. “All projects” means projects you belong to on the connected server, not every public project on it.
+Open **Settings → Projects**. Your scope applies to **the pipeline panel, menu bar indicator, running count, widget, and notifications**. “All projects” means projects you belong to on the connected server, not every public project on it.
 
 | What you want | Choose this mode | What to check |
 | --- | --- | --- |
@@ -169,28 +170,47 @@ Choose **All projects except selected groups** and check a group you don’t wan
 
 ### 3. Set timing, notifications, and startup
 
-In **Settings → Preferences**, choose your refresh interval, indicator and widget time windows, whether to open at login, and which notifications to receive. Allow notifications when macOS asks. If they’re blocked, use **Open Notification Settings…** when it appears.
+In **Settings → Preferences**, choose your refresh interval, indicator and widget time windows, whether to open at login, and whether to show a Dock icon. In **Settings → Notifications**, choose which notifications to receive, and allow them when macOS asks. If they’re blocked, use **Open Notification Settings…** when it appears.
 
 - **Refresh interval:** 30 seconds by default.
 - **Indicator window:** the menu bar dots show the **three newest pipelines created within this window** (one hour by default).
 - **Widget window:** the Pipelines widget shows pipelines that **ran within this window** (one hour by default), plus any still running.
 - **Running count:** covers all running top-level pipelines in your scope, even outside the indicator window. An empty dot doesn’t necessarily mean nothing is running.
 
-![Preferences showing startup, refresh interval, indicator and widget windows, updates, and notification controls](images/preferences.png)
+- **Dock icon:** shown while Labwrk runs, so you can right-click it to quit. If you keep Labwrk in the Dock, its icon stays there without the running dot when this is off.
+
+![Preferences showing startup, Dock icon, refresh interval, indicator and widget windows, and updates](images/preferences.png)
+
+![Notifications settings with a switch for each kind of pipeline event](images/notifications.png)
 
 ## Use the pipeline panel
 
-Click the menu bar indicator to open the pipeline panel. Each row shows a pipeline’s status, duration, commit, branch, and stages. The pipeline number, project, commit title, branch, and commit SHA all open in GitLab when clicked.
+Click the menu bar indicator to open the pipeline panel. **Running** pipelines come first, then **Recent** ones. Each row shows a pipeline’s status, duration, commit, branch, who started it, and its stages. The pipeline number, project, commit title, branch, and commit SHA all open in GitLab when clicked. Hover over a stage, icon, avatar, or commit for details.
+
+Running rows also name the **current stage and job**, such as “test · stage 2 of 3”, and show the **time left** when earlier runs of the same jobs give a good idea of it. See [how time left works](#how-time-left-works).
+
+Switch between **All** and **Mine** at the top. **Mine** shows only the pipelines you started, and also applies to the running count, menu bar indicator, widget, and notifications.
 
 Hover over the menu bar indicator for a summary of running pipelines and the pipelines its dots represent.
 
-![Labwrk pipeline panel listing passed, running, warning, and failed pipelines](images/pipeline-panel.png)
+![Labwrk pipeline panel with two running pipelines, their current stage and time left, above recent ones](images/pipeline-panel.png)
 
 ### See a stage’s jobs
 
-Click any stage circle to list the jobs in that stage. **Click a job to open it, and its log, in GitLab.** Use **Open pipeline in GitLab** at the bottom to view the whole pipeline.
+Click any stage circle to list the jobs in that stage. Click a job to open it in GitLab, or use **Open pipeline in GitLab** at the bottom to view the whole pipeline.
 
-![The failed test stage clicked, showing a popover with the failed test job and a link to open the pipeline in GitLab](images/panel-stage-jobs.png)
+### See why a job failed
+
+Click a failed stage. The first failed job opens with GitLab’s reason and the last 40 lines it printed, with likely errors in red. Click another failed job to see its log instead.
+
+- **Retry…**, then **Retry now**, restarts just that job.
+- **Open full log in GitLab** shows everything, for when the cause is further up.
+
+![The failed test stage clicked, showing the failed job, the end of its log, and a Retry button](images/panel-stage-jobs.png)
+
+### Start a manual job
+
+Stages with a manual job waiting show a cog. Click the stage, then **Run…** and **Run now**.
 
 ### Inspect downstream pipelines
 
@@ -198,25 +218,26 @@ Downstream (child or multi-project) pipelines appear after an arrow. Click one t
 
 ![A downstream pipeline clicked, showing its package and publish jobs](images/panel-downstream-jobs.png)
 
-### Rerun a pipeline or its last job
+### Rerun or cancel a pipeline
 
-Right-click a pipeline row to rerun it:
+Right-click a pipeline row:
 
 - **Rerun Pipeline** retries the pipeline’s failed or canceled jobs.
 - **Rerun Last Job** retries the most recently started job, even if it succeeded.
+- **Cancel Pipeline…** stops a running pipeline after you confirm.
 
-Unavailable actions are disabled. Successful reruns refresh the panel.
+Unavailable actions are disabled. The panel refreshes after each one.
 
-![Right-clicking a failed pipeline row shows Rerun Pipeline and Rerun Last Job](images/panel-rerun-menu.png)
+![Right-clicking a failed pipeline row shows Rerun Pipeline, Rerun Last Job, and Cancel Pipeline](images/panel-rerun-menu.png)
 
 > [!NOTE]
-> Reruns need **api** scope and permission to run jobs in that project. If you connected with `read_api`, enable `api` scope for your GitLab OAuth application and reconnect, or connect with an `api` personal access token. Monitoring keeps working with `read_api`.
+> Reruns, retries, manual jobs, and cancelling need **api** scope and permission to run jobs in that project. If you connected with `read_api`, enable `api` scope for your GitLab OAuth application and reconnect, or connect with an `api` personal access token. Monitoring keeps working with `read_api`.
 
 If a scope looks empty, check the connected account and your mode in **Settings → Projects**, then click **Apply**.
 
 ## Add the Pipelines widget
 
-The **Pipelines** widget shows your latest pipelines on the desktop or in Notification Center. The medium size lists up to three and the large size up to seven.
+The **Pipelines** widget shows your latest pipelines on the desktop or in Notification Center. Running pipelines come first, with their current stage and time left. The medium size lists up to three and the large size up to seven.
 
 1. Open Labwrk once so macOS finds the widget.
 2. Right-click the desktop and choose **Edit Widgets…**.
@@ -233,13 +254,16 @@ Versions without a built-in updater need one manual installation of a newer vers
 ## Features
 
 - **Menu bar indicator:** three compact status dots for the newest pipelines in a configurable window, plus a running-pipeline count. Running pipelines use blue outlines, unused slots are empty outlines, and the count hides when nothing is running.
-- **Pipeline panel:** GitLab-style rows with status, links, stages, individual jobs, and downstream pipelines.
+- **Pipeline panel:** GitLab-style rows with status, links, stages, individual jobs, and downstream pipelines, grouped into Running and Recent.
+- **Current step and time left:** the stage and job each running pipeline is on, and when it’s likely to finish.
+- **Failure details:** the reason and the end of the log for a failed job, with a Retry button.
+- **All or Mine:** everyone’s pipelines, or only the ones you started.
 - **Pipelines widget:** recent pipelines and their stages on the desktop or in Notification Center, with a refresh button.
-- **Reruns:** retry failed pipelines or the last job from a row’s right-click menu.
+- **Actions:** rerun or cancel a pipeline, retry a failed job, and start manual jobs.
 - **Sign-in options:** GitLab.com browser sign-in, self-managed GitLab, and personal access tokens.
 - **Project scope:** five persistent modes with searchable project/group selection, nested groups, and include or exclude rules.
-- **Notifications:** separate controls for started, passed, warning, failed, canceled, and skipped pipelines.
-- **Settings:** Preferences, Account, Projects, and About tabs.
+- **Notifications:** separate controls for started, passed, warning, failed, canceled, and skipped pipelines. Failures name the job, and **View log** opens the panel at it.
+- **Settings:** Preferences, Notifications, Account, Projects, and About tabs.
 - **Startup and updates:** open at login, manual update checks, and optional automatic updates with signed update verification.
 
 ## How progress works
@@ -249,10 +273,17 @@ Versions without a built-in updater need one manual installation of a newer vers
 - Downstream jobs count toward progress, but the parent’s status is always the status GitLab reports. If downstream details are unavailable, progress is marked unavailable.
 - The running count covers top-level pipelines in your scope. Status changes are found by polling, every 30 seconds by default.
 
+## How time left works
+
+Labwrk compares a running pipeline with up to 10 of the project’s recent successful runs that had mostly the same jobs. When those took about the same time, it shows a countdown, such as “about 4 min left”. When they varied, it shows a range, such as “usually 5–13 min”. It shows nothing when there are too few similar runs, a job has failed, or the pipeline is waiting for someone. These are estimates; GitLab doesn’t provide one.
+
 ## Privacy
 
 - GitLab credentials are stored in macOS Keychain.
-- Labwrk reads project and pipeline data, and changes something in GitLab only when you choose a rerun action.
+- Labwrk reads project and pipeline data, and changes something in GitLab only when you choose to rerun, retry, run, or cancel something.
+- A failed job’s log loads only when you open that job. It stays in memory, is never saved to your Mac, and never appears in notifications or the widget.
+- To estimate time left, Labwrk keeps the job names and run times of recent pipelines in a cache file on your Mac. Disconnecting deletes it.
+- Profile pictures load from the address GitLab gives for them, which is often `gravatar.com`. Those requests never include your GitLab credentials.
 - The widget reads a file Labwrk keeps on your Mac with the pipelines it shows. It has no access to your credentials or the network.
 - Update checks contact the public update feed and GitHub release downloads. They never send GitLab credentials.
 
