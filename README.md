@@ -10,7 +10,7 @@ The name combines GitLab with the idea of laboratory work: a small instrument fo
 
 **[Download Labwrk](https://github.com/jeffcalaway/labwrk/releases/latest/download/Labwrk.dmg)** · **[Release notes](https://github.com/jeffcalaway/labwrk/releases/latest)** · **[Report an issue](https://github.com/jeffcalaway/labwrk/issues)**
 
-Current release: **[Labwrk 1.3.0](https://github.com/jeffcalaway/labwrk/releases/tag/v1.3.0)**, for Apple silicon and macOS 14 or later.
+Current release: **[Labwrk 1.3.1](https://github.com/jeffcalaway/labwrk/releases/tag/v1.3.1)**, for Apple silicon and macOS 14 or later.
 
 > [!IMPORTANT]
 > **First launch on macOS:** Labwrk is signed with its own certificate but has not been Apple-notarized. If macOS displays **“Labwrk Not Opened”**, follow [the first-launch steps](#first-launch-labwrk-not-opened).
@@ -37,7 +37,7 @@ Current release: **[Labwrk 1.3.0](https://github.com/jeffcalaway/labwrk/releases
 
 ![The Labwrk installer window: drag the Labwrk icon onto the Applications folder](images/installer.png)
 
-Labwrk lives in the **menu bar**, with a Dock icon you can [turn off](#3-set-timing-notifications-and-startup). Already using Labwrk? Choose **Check for Updates…** instead; you don't need the installer. A ZIP of each release is also attached to [the Releases page](https://github.com/jeffcalaway/labwrk/releases/latest).
+Labwrk lives in the **menu bar**, and you can [add a dock icon](#3-set-timing-notifications-and-startup) too. Already using Labwrk? Choose **Check for Updates…** instead; you don't need the installer. A ZIP of each release is also attached to [the Releases page](https://github.com/jeffcalaway/labwrk/releases/latest).
 
 ### First launch: “Labwrk Not Opened”
 
@@ -170,16 +170,16 @@ Choose **All projects except selected groups** and check a group you don’t wan
 
 ### 3. Set timing, notifications, and startup
 
-In **Settings → Preferences**, choose your refresh interval, indicator and widget time windows, whether to open at login, and whether to show a Dock icon. In **Settings → Notifications**, choose which notifications to receive, and allow them when macOS asks. If they’re blocked, use **Open Notification Settings…** when it appears.
+In **Settings → Preferences**, choose your refresh interval, indicator and widget time windows, whether to open at login, and whether to show a dock icon. In **Settings → Notifications**, choose which notifications to receive, and allow them when macOS asks. If they’re blocked, use **Open Notification Settings…** when it appears.
 
 - **Refresh interval:** 30 seconds by default.
 - **Indicator window:** the menu bar dots show the **three newest pipelines created within this window** (one hour by default).
 - **Widget window:** the Pipelines widget shows pipelines that **ran within this window** (one hour by default), plus any still running.
 - **Running count:** covers all running top-level pipelines in your scope, even outside the indicator window. An empty dot doesn’t necessarily mean nothing is running.
 
-- **Dock icon:** shown while Labwrk runs, so you can right-click it to quit. If you keep Labwrk in the Dock, its icon stays there without the running dot when this is off.
+- **Dock icon:** off by default. Turn it on to see Labwrk in the dock while it runs, where you can right-click it to quit. If you keep Labwrk in the dock, its icon stays there without the running dot when this is off.
 
-![Preferences showing startup, Dock icon, refresh interval, indicator and widget windows, and updates](images/preferences.png)
+![Preferences showing startup, dock icon, refresh interval, indicator and widget windows, and updates](images/preferences.png)
 
 ![Notifications settings with a switch for each kind of pipeline event](images/notifications.png)
 
