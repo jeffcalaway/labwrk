@@ -6,6 +6,31 @@
         <description>Official signed Labwrk update archives.</description>
         <language>en</language>
         <item>
+            <title>1.3.0</title>
+            <pubDate>Mon, 28 Dec 2026 16:30:46 -0600</pubDate>
+            <link>https://github.com/jeffcalaway/labwrk</link>
+            <sparkle:version>27</sparkle:version>
+            <sparkle:shortVersionString>1.3.0</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <description sparkle:format="markdown"><![CDATA[Labwrk 1.3.0 shows where each running pipeline is, how long it has left, and why a build failed.
+
+- **Running and Recent:** running pipelines come first, naming the stage and job they're on. Older ones stay listed until they finish.
+- **Time left:** running pipelines show when they're likely to finish, based on the project's recent similar runs.
+- **Why it failed:** click a failed stage to see GitLab's reason and the end of the job's log, and retry that job. Failure notifications name the job, and **View log** opens the panel at it.
+- **All or Mine:** switch between everyone's pipelines and the ones you started.
+- **More actions:** start manual jobs from their stage, or right-click a row to cancel a running pipeline. Both ask you to confirm and need `api` access.
+- **Closer to GitLab:** tooltips, commit cards, avatars, a **latest** label, and a cog for manual jobs.
+- **Widget:** running pipelines come first, with their current stage and time left.
+- **Dock icon:** Labwrk now shows one while it runs. Turn it off in Settings → Preferences.
+
+Profile pictures load from the address GitLab gives for them, which is often gravatar.com, without your GitLab credentials.
+
+Requires macOS 14 or later on Apple silicon. This release is signed with Labwrk's own certificate and has not been Apple Developer ID signed or notarized, so macOS asks you to approve the first launch of a newly downloaded copy (System Settings → Privacy & Security → Open Anyway). Update archives are independently Ed25519-signed and verified by Sparkle.
+]]></description>
+            <enclosure url="https://github.com/jeffcalaway/labwrk/releases/download/v1.3.0/Labwrk-1.3.0-macOS-arm64.zip" length="5414338" type="application/octet-stream" sparkle:edSignature="IJWlU6z66ECGxyUmJDB0p/YO35nNarv+az0r4EPmiAwqNe3x/M6z413Kk05xTDfUQx+9gGv9Pg7Cr7QM1I8iAA=="/>
+        </item>
+        <item>
             <title>1.2.2</title>
             <pubDate>Tue, 15 Dec 2026 17:50:48 -0600</pubDate>
             <link>https://github.com/jeffcalaway/labwrk</link>
@@ -13,13 +38,13 @@
             <sparkle:shortVersionString>1.2.2</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
             <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <description sparkle:format="markdown"><![CDATA[Labwrk 1.2.2 speeds up the Pipelines widget's syncing icon.
+            <description sparkle:format="markdown">Labwrk 1.2.2 speeds up the Pipelines widget's syncing icon.
 
 - **Syncing icon:** it now makes a full turn every 3 seconds instead of every 8, so it's clear that Labwrk is working.
 - Leaves everything else unchanged.
 
-Requires macOS 14 or later on Apple silicon. This release is signed with Labwrk's own certificate and has not been Apple Developer ID signed or notarized, so macOS asks you to approve the first launch of a newly downloaded copy (System Settings → Privacy & Security → Open Anyway). Update archives are independently Ed25519-signed and verified by Sparkle.
-]]></description>
+Requires macOS 14 or later on Apple silicon. This release is signed with Labwrk's own certificate and has not been Apple Developer ID signed or notarized, so macOS asks you to approve the first launch of a newly downloaded copy (System Settings → Privacy &amp; Security → Open Anyway). Update archives are independently Ed25519-signed and verified by Sparkle.
+</description>
             <enclosure url="https://github.com/jeffcalaway/labwrk/releases/download/v1.2.2/Labwrk-1.2.2-macOS-arm64.zip" length="5007848" type="application/octet-stream" sparkle:edSignature="c5RSz/q1vBHoD4RC6M9JRDDAuV4z19Ij1BEqoSE3c0N31yqeQDcz0PjvZJRBr7IoOG6OF/WOishirnLTbl6bCw=="/>
         </item>
         <item>
@@ -39,27 +64,6 @@ Requires macOS 14 or later on Apple silicon. This release is signed with Labwrk'
 Requires macOS 14 or later on Apple silicon. This release is signed with Labwrk's own certificate and has not been Apple Developer ID signed or notarized, so macOS asks you to approve the first launch of a newly downloaded copy (System Settings → Privacy &amp; Security → Open Anyway). Update archives are independently Ed25519-signed and verified by Sparkle.
 </description>
             <enclosure url="https://github.com/jeffcalaway/labwrk/releases/download/v1.2.1/Labwrk-1.2.1-macOS-arm64.zip" length="5007871" type="application/octet-stream" sparkle:edSignature="Xx+fumfGOCwzmluE+5hAOOzag6sMi3SOgePmxVRI7jiQPvK0m96peMJM3wbX763gWDxZ5B2zsSGVi/IrRWubBA=="/>
-        </item>
-        <item>
-            <title>1.2.0</title>
-            <pubDate>Tue, 15 Dec 2026 17:19:28 -0600</pubDate>
-            <link>https://github.com/jeffcalaway/labwrk</link>
-            <sparkle:version>24</sparkle:version>
-            <sparkle:shortVersionString>1.2.0</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <description sparkle:format="markdown">Labwrk 1.2.0 adds a Pipelines widget for your desktop and Notification Center.
-
-- **Pipelines widget:** see your latest pipelines, their stages, and how long ago they ran, in medium and large sizes. It's full color in Notification Center and blends into the glass on your desktop. Click a pipeline to open it in GitLab.
-- **Refresh from the widget:** the button in the corner fetches the latest pipelines and confirms when it's done.
-- **Choose how far back it looks:** set **Widget time window** in Settings → Preferences, from 15 minutes to 24 hours. It starts at 1 hour, and running pipelines always show.
-- Leaves the pipeline panel, menu bar indicator, project scope, notifications, and saved settings unchanged.
-
-To add it, open Labwrk once, then right-click your desktop, choose **Edit Widgets…**, and search for **Labwrk**. Labwrk needs to be running for the widget to update.
-
-Requires macOS 14 or later on Apple silicon. This release is signed with Labwrk's own certificate and has not been Apple Developer ID signed or notarized, so macOS asks you to approve the first launch of a newly downloaded copy (System Settings → Privacy &amp; Security → Open Anyway). Update archives are independently Ed25519-signed and verified by Sparkle.
-</description>
-            <enclosure url="https://github.com/jeffcalaway/labwrk/releases/download/v1.2.0/Labwrk-1.2.0-macOS-arm64.zip" length="4996564" type="application/octet-stream" sparkle:edSignature="Q28vOM06VE2naqZRPZNk3DtTRVRbyAdUd9M8TDe+Hbbzz/ngA3PeDGpFUeEvuV4Gg/O1Xa6PduaHVw5zWB5bBw=="/>
         </item>
     </channel>
 </rss>
