@@ -6,6 +6,24 @@
         <description>Official signed Labwrk update archives.</description>
         <language>en</language>
         <item>
+            <title>1.3.2</title>
+            <pubDate>Wed, 30 Dec 2026 11:59:49 -0600</pubDate>
+            <link>https://github.com/jeffcalaway/labwrk</link>
+            <sparkle:version>29</sparkle:version>
+            <sparkle:shortVersionString>1.3.2</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <description sparkle:format="markdown"><![CDATA[Labwrk 1.3.2 fixes pipelines showing an out-of-date status in the panel.
+
+- **Statuses match GitLab again:** since 1.3.0, a pipeline that moved between **Running** and **Recent** could keep showing its old status, stages and timer, such as still saying Running after it had passed. Rows now update when a pipeline starts or finishes. The menu bar icon, running count and widget weren't affected.
+
+New in 1.3: running pipelines name their current stage and time left, failed jobs show the reason and the end of their log, and you can switch between All and Mine. See the [1.3.0 notes](https://github.com/jeffcalaway/labwrk/releases/tag/v1.3.0).
+
+Requires macOS 14 or later on Apple silicon. This release is signed with Labwrk's own certificate and has not been Apple Developer ID signed or notarized, so macOS asks you to approve the first launch of a newly downloaded copy (System Settings → Privacy & Security → Open Anyway). Update archives are independently Ed25519-signed and verified by Sparkle.
+]]></description>
+            <enclosure url="https://github.com/jeffcalaway/labwrk/releases/download/v1.3.2/Labwrk-1.3.2-macOS-arm64.zip" length="5414958" type="application/octet-stream" sparkle:edSignature="Oci56LiQrqGwBeTAxGqrpftvLC8FnpjTjQrtU92kgo1+XcGWqUFagw2Dwwrl/i3FGd5QEXx4Fv72jMkSb3/fCg=="/>
+        </item>
+        <item>
             <title>1.3.1</title>
             <pubDate>Mon, 28 Dec 2026 16:33:49 -0600</pubDate>
             <link>https://github.com/jeffcalaway/labwrk</link>
@@ -13,15 +31,15 @@
             <sparkle:shortVersionString>1.3.1</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
             <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <description sparkle:format="markdown"><![CDATA[Labwrk 1.3.1 stays out of the Dock unless you ask for an icon.
+            <description sparkle:format="markdown">Labwrk 1.3.1 stays out of the Dock unless you ask for an icon.
 
 - **Dock icon off by default:** 1.3.0 started showing one for everyone. Labwrk now lives only in the menu bar again, as it did before. To add a dock icon, turn on **Show dock icon as well as menu bar icon** in Settings → Preferences.
 - If you changed any setting in 1.3.0, Labwrk keeps the dock icon choice saved with it.
 
 New in 1.3: running pipelines name their current stage and time left, failed jobs show the reason and the end of their log, and you can switch between All and Mine. See the [1.3.0 notes](https://github.com/jeffcalaway/labwrk/releases/tag/v1.3.0).
 
-Requires macOS 14 or later on Apple silicon. This release is signed with Labwrk's own certificate and has not been Apple Developer ID signed or notarized, so macOS asks you to approve the first launch of a newly downloaded copy (System Settings → Privacy & Security → Open Anyway). Update archives are independently Ed25519-signed and verified by Sparkle.
-]]></description>
+Requires macOS 14 or later on Apple silicon. This release is signed with Labwrk's own certificate and has not been Apple Developer ID signed or notarized, so macOS asks you to approve the first launch of a newly downloaded copy (System Settings → Privacy &amp; Security → Open Anyway). Update archives are independently Ed25519-signed and verified by Sparkle.
+</description>
             <enclosure url="https://github.com/jeffcalaway/labwrk/releases/download/v1.3.1/Labwrk-1.3.1-macOS-arm64.zip" length="5414339" type="application/octet-stream" sparkle:edSignature="MoFCQ8RrQDeiiY5QmNF88WuGwREll2gx1eq78hOC/RdI/D2N3oTdtAinSRYwQJrtZcv/uKO1h30YTp3yIsO6AA=="/>
         </item>
         <item>
@@ -48,23 +66,6 @@ Profile pictures load from the address GitLab gives for them, which is often gra
 Requires macOS 14 or later on Apple silicon. This release is signed with Labwrk's own certificate and has not been Apple Developer ID signed or notarized, so macOS asks you to approve the first launch of a newly downloaded copy (System Settings → Privacy &amp; Security → Open Anyway). Update archives are independently Ed25519-signed and verified by Sparkle.
 </description>
             <enclosure url="https://github.com/jeffcalaway/labwrk/releases/download/v1.3.0/Labwrk-1.3.0-macOS-arm64.zip" length="5414338" type="application/octet-stream" sparkle:edSignature="IJWlU6z66ECGxyUmJDB0p/YO35nNarv+az0r4EPmiAwqNe3x/M6z413Kk05xTDfUQx+9gGv9Pg7Cr7QM1I8iAA=="/>
-        </item>
-        <item>
-            <title>1.2.2</title>
-            <pubDate>Tue, 15 Dec 2026 17:50:48 -0600</pubDate>
-            <link>https://github.com/jeffcalaway/labwrk</link>
-            <sparkle:version>26</sparkle:version>
-            <sparkle:shortVersionString>1.2.2</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <description sparkle:format="markdown">Labwrk 1.2.2 speeds up the Pipelines widget's syncing icon.
-
-- **Syncing icon:** it now makes a full turn every 3 seconds instead of every 8, so it's clear that Labwrk is working.
-- Leaves everything else unchanged.
-
-Requires macOS 14 or later on Apple silicon. This release is signed with Labwrk's own certificate and has not been Apple Developer ID signed or notarized, so macOS asks you to approve the first launch of a newly downloaded copy (System Settings → Privacy &amp; Security → Open Anyway). Update archives are independently Ed25519-signed and verified by Sparkle.
-</description>
-            <enclosure url="https://github.com/jeffcalaway/labwrk/releases/download/v1.2.2/Labwrk-1.2.2-macOS-arm64.zip" length="5007848" type="application/octet-stream" sparkle:edSignature="c5RSz/q1vBHoD4RC6M9JRDDAuV4z19Ij1BEqoSE3c0N31yqeQDcz0PjvZJRBr7IoOG6OF/WOishirnLTbl6bCw=="/>
         </item>
     </channel>
 </rss>
