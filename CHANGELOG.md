@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.2 — 2026-12-30
+
+- Fixed pipelines that kept showing an old status, stages and timer in the panel after moving between **Running** and **Recent**.
+
 ## 1.3.1 — 2026-12-28
 
 - Turned the dock icon off by default, so Labwrk stays in the menu bar only unless you turn on **Show dock icon as well as menu bar icon** in **Settings → Preferences**.
